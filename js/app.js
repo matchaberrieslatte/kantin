@@ -1,6 +1,7 @@
+const MATA_WANG = 'RM'; //Ringgit Malaysia
 
 // 1. Senarai menu: setiap item ada nama dan harga
-const menu = [
+const senaraiMenu = [
     { nama: 'Nasi Lemak Biasa', harga: 3.00 },
     { nama: 'Mi Goreng', harga: 4.00 },
     { nama: 'Roti Canai', harga: 1.50 },
@@ -30,10 +31,18 @@ for (const item of menu) {
 
     const harga = document.createElement('span');
     harga.className = 'harga';
-    harga.textContent = 'RM' + item.harga.toFixed(2);
+    harga.textContent = MATA_WANG + item.harga.toFixed(2);
 
     li.append(nama, harga);
     senarai.append(li);
 }
 
 console.log('App Kantin KVKS sedia. Bilangan menu:', menu.length);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('Service Worker berjaya didaftarkan!'))
+      .catch((err) => console.error('Ralat pendaftaran Service Worker:', err));
+  });
+}
