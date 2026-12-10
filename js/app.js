@@ -22,7 +22,7 @@ document.querySelector('#tarikh').textContent = hariIni;
 // 3. Paparkan senarai menu
 const senarai = document.querySelector('#senarai-menu');
 
-for (const item of menu) {
+for (const item of senaraiMenu) {
     const li = document.createElement('li');
     li.className = 'kad-menu';
 
@@ -37,7 +37,7 @@ for (const item of menu) {
     senarai.append(li);
 }
 
-console.log('App Kantin KVKS sedia. Bilangan menu:', menu.length);
+console.log('App Kantin KVKS sedia. Bilangan menu:', senaraiMenu.length);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
